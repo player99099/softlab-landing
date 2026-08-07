@@ -28,10 +28,10 @@
 
 ## 2. IndexNow
 
+- IndexNow 키는 저장소에 이미 생성된 `8f3a2c1b9e7d4a6f8c2b1d0e9f7a5c3b`를 사용합니다. (별도 키 발급 불필요)
 - 키 파일(루트): `8f3a2c1b9e7d4a6f8c2b1d0e9f7a5c3b.txt` (내용 = 키 문자열)
 - 공개 URL: `https://softlab.ai.kr/8f3a2c1b9e7d4a6f8c2b1d0e9f7a5c3b.txt`
-- Bing Webmaster에서 IndexNow 키를 등록한 뒤, URL 변경 시 알림 API를 호출하면 됩니다.
-- 알림 예시(배포 후 사용자 실행):
+- Production 배포 후 Bing Webmaster에 **이 키**를 등록하고, 아래 명령으로 IndexNow 제출을 실행합니다.
 
 ```powershell
 $key = "8f3a2c1b9e7d4a6f8c2b1d0e9f7a5c3b"

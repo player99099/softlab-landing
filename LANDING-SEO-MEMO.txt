@@ -1,0 +1,180 @@
+# 【가공 견적산출 Pro — 랜딩·SEO·검색 관리 메모】
+최종 갱신: 2026-08-07
+
+■ 한 줄 요약
+마케팅 랜딩(softlab.ai.kr)만 SEO·검색엔진 인증·가이드 페이지를 정리함.
+견적 앱(quote.softlab.ai.kr / machining-quote)은 CTA 링크 대상일 뿐, 이번 작업에서 코드·배포 안 건드림.
+
+※ 앱 운영·발급·Supabase·Resend는 기존 「서비스 관리 메모」 참고.
+※ 이 문서는 softlab-landing 전용.
+
+━━━━━━━━━━━━━━━━━━━━
+■ URL 한눈에 (랜딩·검색)
+━━━━━━━━━━━━━━━━━━━━
+마케팅(랜딩)     https://softlab.ai.kr
+www             https://www.softlab.ai.kr → softlab.ai.kr 리다이렉트
+견적 앱(판매)    https://quote.softlab.ai.kr          ← CTA·체험만 (앱 코드 수정 금지)
+크몽 구매         https://kmong.com/gig/778137
+가이드 목록       https://softlab.ai.kr/guides/
+robots          https://softlab.ai.kr/robots.txt
+sitemap         https://softlab.ai.kr/sitemap.xml
+OG 이미지        https://softlab.ai.kr/assets/og-image.jpg
+IndexNow 키파일  https://softlab.ai.kr/8f3a2c1b9e7d4a6f8c2b1d0e9f7a5c3b.txt
+
+코드(랜딩)   https://github.com/player99099/softlab-landing  (Public)
+배포(랜딩)   https://vercel.com → softlab-landing
+도메인       가비아 softlab.ai.kr → @ / www = 랜딩 (quote 건드리지 않기)
+
+상세 설정 문서(저장소):
+· docs/SEO-SETUP.md
+· scripts/indexnow-notify.md
+· LANDING-SEO-MEMO.txt  ← 이 파일
+
+━━━━━━━━━━━━━━━━━━━━
+■ 절대 규칙 (랜딩 SEO 작업 시)
+━━━━━━━━━━━━━━━━━━━━
+1. softlab-landing만 수정·배포. machining-quote / quote.softlab.ai.kr / V2 앱은 접근·수정·배포 금지
+2. quote URL은 CTA·JSON-LD potentialAction 용도만
+3. 없는 기능 금지: 도면 업로드 자동견적, AI 자동 견적
+4. 포지션: 경험은 사용자, 계산·정리는 프로그램
+5. Vercel 프로젝트명 확인: softlab-landing (machining-quote 아님)
+
+━━━━━━━━━━━━━━━━━━━━
+■ 2026-08-07 작업 내용
+━━━━━━━━━━━━━━━━━━━━
+1) SEO 기반
+· robots.txt — Allow 전체 + Googlebot / Bingbot / OAI-SearchBot 명시
+· sitemap.xml — 홈 + guides 목록 + 가이드 6페이지
+· 라이브 sitemap 500 → Content-Type(application/xml) 등 vercel.json 헤더로 정상화(200 XML)
+· title / description / canonical / OG / Twitter
+· og:image — assets/og-image.jpg (1200×630)
+· JSON-LD SoftwareApplication + FAQPage
+  - offers.url = 크몽
+  - potentialAction.target = quote(체험)
+  - sameAs 없음
+· FAQ 9문항 (자동견적 아님, 7일 체험, 저장·기기 등)
+· /guides/ 실무 가이드 6편
+· IndexNow 키 파일 배치 (키 재발급 불필요)
+· PDF 문구 = 브라우저 인쇄/PDF 저장으로 명시
+· 데이터 FAQ = 견적·설정은 로컬, 라이선스 통신은 별도
+
+2) meta description (네이버 80자 경고 대응)
+최종 description:
+CNC·MCT 가공 견적의 재료비·가공비·후처리비를 입력값 기준으로 계산·정리하는 현장용 웹 도구입니다.
+(약 58자)
+
+3) 검색엔진 소유 확인 meta (index.html <head>)
+네이버:
+<meta name="naver-site-verification" content="82321f4d37154705d29bc2a1c3f1c13a391c8350" />
+
+Bing:
+<meta name="msvalidate.01" content="43B09F01C94E18F45745AA88C557E8A5" />
+
+Google:
+<meta name="google-site-verification" content="2fKJkoicvWkpEv6RrnmiYuiYfgv9-tQAJbWKR3ks_R0" />
+
+━━━━━━━━━━━━━━━━━━━━
+■ 가이드 페이지 URL
+━━━━━━━━━━━━━━━━━━━━
+https://softlab.ai.kr/guides/
+https://softlab.ai.kr/guides/cnc-quote-method.html
+https://softlab.ai.kr/guides/mct-cost-factors.html
+https://softlab.ai.kr/guides/why-quotes-differ.html
+https://softlab.ai.kr/guides/small-lot-pricing.html
+https://softlab.ai.kr/guides/cost-breakdown.html
+https://softlab.ai.kr/guides/excel-vs-program.html
+
+━━━━━━━━━━━━━━━━━━━━
+■ IndexNow
+━━━━━━━━━━━━━━━━━━━━
+키(고정, 저장소에 있음):
+8f3a2c1b9e7d4a6f8c2b1d0e9f7a5c3b
+
+키 파일:
+https://softlab.ai.kr/8f3a2c1b9e7d4a6f8c2b1d0e9f7a5c3b.txt
+
+내가 하는 일:
+1. Bing Webmaster → IndexNow에 위 키 등록
+2. Production 반영 후 scripts/indexnow-notify.md 의 PowerShell로 URL 제출
+※ “키 새로 발급” 할 필요 없음. 이미 생성된 키 사용.
+
+━━━━━━━━━━━━━━━━━━━━
+■ 당일 main 커밋 (참고)
+━━━━━━━━━━━━━━━━━━━━
+85a8c7a  SEO 본작업·FAQ/PDF/IndexNow 문구 정리 등 (브랜치 병합)
+5ccff88  네이버 인증 meta
+c2897b4  meta description 단축
+17fbeaf  Bing 인증 meta
+11fd45a  Google 인증 meta  ← 2026-08-07 마지막 Production 기준(메모 작성 시점)
+
+확인 명령:
+cd softlab-landing
+git log -5 --oneline
+git rev-parse HEAD
+
+━━━━━━━━━━━━━━━━━━━━
+■ 배포 절차 (랜딩만)
+━━━━━━━━━━━━━━━━━━━━
+저장소: softlab-landing
+Vercel: softlab-landing
+도메인: softlab.ai.kr
+
+1. 수정 (가능하면 브랜치 → Preview 확인)
+2. main 병합·push (승인 후)
+3. vercel deploy --prod  (프로젝트 = softlab-landing 인지 확인)
+4. https://softlab.ai.kr 에서 meta·페이지 확인
+
+로컬 미리보기:
+npm run preview
+(또는 npx serve .)
+
+환경변수: 없음
+
+━━━━━━━━━━━━━━━━━━━━
+■ 내가 하는 일 (검색 콘솔 — 체크)
+━━━━━━━━━━━━━━━━━━━━
+[ ] Google Search Console — 소유 확인 + sitemap 제출
+    sitemap: https://softlab.ai.kr/sitemap.xml
+[ ] Bing Webmaster — 소유 확인 + sitemap + IndexNow 키 등록·제출
+[ ] 네이버 서치어드바이저 — 소유 확인 + 사이트맵/수집
+[ ] (선택) IndexNow 알림 스크립트 실행
+
+━━━━━━━━━━━━━━━━━━━━
+■ 빠른 점검 (배포 후)
+━━━━━━━━━━━━━━━━━━━━
+https://softlab.ai.kr/                  → 200
+https://softlab.ai.kr/robots.txt        → 200, text/plain
+https://softlab.ai.kr/sitemap.xml       → 200, application/xml (HTML 인증페이지면 안 됨)
+https://softlab.ai.kr/guides/           → 200
+https://softlab.ai.kr/assets/og-image.jpg → 200, image/jpeg
+페이지 소스에서 naver / msvalidate / google-site-verification / description 확인
+무료체험 → quote.softlab.ai.kr
+구매 → kmong.com/gig/778137
+
+━━━━━━━━━━━━━━━━━━━━
+■ FAQ·카피 근거 (과장 방지)
+━━━━━━━━━━━━━━━━━━━━
+· 만료 후 데모: 앱에서 만료 시 토큰 제거 → 데모 UI (앱 index.html)
+· 1사업장·기기 수 제한 없음: LICENSE_MAX_DEVICES=0 (앱·서버 현행)
+  ※ 앱 FAQ.txt에 “최대 5대” 구문이 남아 있으면 구문서 — 랜딩은 현행 무제한과 맞춤
+· 견적·설정: localStorage (서버에 견적 본문 저장 안 함)
+  ※ 라이선스 인증·문의 API는 서버 통신 있음 → FAQ에 “운영 통신 별도” 명시
+· PDF: 인쇄 대화상자(print) — 전용 PDF 생성기 아님
+· 7일 무료체험: 유지
+
+━━━━━━━━━━━━━━━━━━━━
+■ 범위 밖 TODO (앱 — 이 메모에서 수정하지 않음)
+━━━━━━━━━━━━━━━━━━━━
+· quote.softlab.ai.kr robots.txt / sitemap / 앱 SEO
+· machining-quote FAQ.txt “최대 5대” vs 현행 무제한 문서 정합
+· 티스토리(softlab.tistory.com)는 별도 채널 — 랜딩 sitemap과 별개
+
+━━━━━━━━━━━━━━━━━━━━
+■ 관련 메모 연결
+━━━━━━━━━━━━━━━━━━━━
+전체 서비스(발급·Supabase·Resend·크몽):
+→ SERVICE-MEMO.md (같은 저장소) 및 개인 메모장의 「서비스 관리 메모」
+
+랜딩 코드 위치:
+C:\Users\HIM\Documents\GitHub\softlab-landing
+(또는 clone한 softlab-landing 폴더)

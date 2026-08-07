@@ -1,5 +1,7 @@
 # 검색·SEO 설정 가이드 (softlab-landing)
 
+운영 메모(체크리스트·커밋·콘솔 할 일): 저장소 루트 [LANDING-SEO-MEMO.txt](../LANDING-SEO-MEMO.txt)
+
 랜딩(`https://softlab.ai.kr`) 전용. 앱(`quote.softlab.ai.kr` / machining-quote)은 이 문서 범위 밖입니다.
 
 ## 1. 검색엔진 사이트 인증 (실 meta 값은 HTML에 넣지 않음)

@@ -17,7 +17,8 @@ npm run preview
 # 또는 index.html을 브라우저에서 직접 열기
 ```
 
-SEO·가이드·IndexNow·검색엔진 인증 삽입 위치: [docs/SEO-SETUP.md](./docs/SEO-SETUP.md)  
+SEO·가이드·IndexNow·검색엔진 인증: [docs/SEO-SETUP.md](./docs/SEO-SETUP.md)  
+랜딩·SEO 운영 메모(메모장용): [LANDING-SEO-MEMO.txt](./LANDING-SEO-MEMO.txt)  
 실무 가이드: [/guides/](./guides/)
 
 ## 배포 (최초 1회)

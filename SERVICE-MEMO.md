@@ -1,7 +1,10 @@
 # 【가공 견적산출 Pro — 서비스 관리 메모】
 
-> 최종 갱신: 2026-06-24  
+> 최종 갱신: 2026-08-07  
 > 랜딩(softlab.ai.kr) + 견적 앱(quote.softlab.ai.kr) 통합 운영 요약
+
+**랜딩·SEO·검색 전용 메모:** [LANDING-SEO-MEMO.txt](./LANDING-SEO-MEMO.txt)  
+**SEO 설정(인증·IndexNow):** [docs/SEO-SETUP.md](./docs/SEO-SETUP.md)
 
 ---
 

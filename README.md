@@ -17,6 +17,9 @@ npm run preview
 # 또는 index.html을 브라우저에서 직접 열기
 ```
 
+SEO·가이드·IndexNow·검색엔진 인증 삽입 위치: [docs/SEO-SETUP.md](./docs/SEO-SETUP.md)  
+실무 가이드: [/guides/](./guides/)
+
 ## 배포 (최초 1회)
 
 상세: [DEPLOY.md](./DEPLOY.md) · 가비아 DNS: [GABIA-DNS.md](./GABIA-DNS.md)
